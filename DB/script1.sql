@@ -119,6 +119,8 @@ ALTER TABLE stages ADD COLUMN stage_type ENUM('Heat', 'Semifinal', 'Final') NOT 
 
 ALTER TABLE rankings ADD COLUMN race_status ENUM('FINISHED', 'DNF', 'DNS', 'DSQ') NOT NULL DEFAULT 'FINISHED';
 
+ALTER TABLE ports ADD COLUMN image_url VARCHAR(255) NULL;
+
 
 -- VIEWS
 CREATE OR REPLACE VIEW v_rankings AS
