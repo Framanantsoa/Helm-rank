@@ -1,51 +1,108 @@
 {
   "schemaVersion": "1",
   "targetFamily": "sql",
-  "target": "mysql",
-  "profileHash": "5212eb1a1220f2d24de13f4efadd4c703f3a1098a5f57e09da0dc26ebb7201d0",
+  "target": "mariadb",
+  "profileHash": "c3165876e6069b3fd8cde4fadadb0b534082345d678b2c81c8c83e9225ce21d8",
   "roots": {
-    "Post": {
-      "model": "Post",
+    "categories": {
+      "model": "Category",
       "namespace": "__unbound__"
     },
-    "User": {
-      "model": "User",
+    "clubs": {
+      "model": "Club",
+      "namespace": "__unbound__"
+    },
+    "equip_members": {
+      "model": "EquipMember",
+      "namespace": "__unbound__"
+    },
+    "equipages": {
+      "model": "Equipage",
+      "namespace": "__unbound__"
+    },
+    "genders": {
+      "model": "Gender",
+      "namespace": "__unbound__"
+    },
+    "points": {
+      "model": "Point",
+      "namespace": "__unbound__"
+    },
+    "ports": {
+      "model": "Port",
+      "namespace": "__unbound__"
+    },
+    "rankings": {
+      "model": "Ranking",
+      "namespace": "__unbound__"
+    },
+    "ship_sponsors": {
+      "model": "ShipSponsor",
+      "namespace": "__unbound__"
+    },
+    "ships": {
+      "model": "Ship",
+      "namespace": "__unbound__"
+    },
+    "skippers": {
+      "model": "Skipper",
+      "namespace": "__unbound__"
+    },
+    "sponsors": {
+      "model": "Sponsor",
+      "namespace": "__unbound__"
+    },
+    "stages": {
+      "model": "Stage",
       "namespace": "__unbound__"
     }
   },
   "domain": {
     "namespaces": {
       "__unbound__": {
+        "enum": {
+          "RaceStatus": {
+            "codecId": "mysql/enum@1",
+            "members": [
+              {
+                "name": "FINISHED",
+                "value": "FINISHED"
+              },
+              {
+                "name": "DNF",
+                "value": "DNF"
+              },
+              {
+                "name": "DNS",
+                "value": "DNS"
+              },
+              {
+                "name": "DSQ",
+                "value": "DSQ"
+              }
+            ]
+          },
+          "StageType": {
+            "codecId": "mysql/enum@1",
+            "members": [
+              {
+                "name": "Heat",
+                "value": "Heat"
+              },
+              {
+                "name": "Semifinal",
+                "value": "Semifinal"
+              },
+              {
+                "name": "Final",
+                "value": "Final"
+              }
+            ]
+          }
+        },
         "models": {
-          "Post": {
+          "Category": {
             "fields": {
-              "authorId": {
-                "nullable": false,
-                "type": {
-                  "codecId": "mysql/int@1",
-                  "kind": "scalar"
-                }
-              },
-              "content": {
-                "nullable": true,
-                "type": {
-                  "codecId": "sql/varchar@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "length": 191
-                  }
-                }
-              },
-              "createdAt": {
-                "nullable": false,
-                "type": {
-                  "codecId": "mysql/datetime@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "precision": 3
-                  }
-                }
-              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -53,7 +110,7 @@
                   "kind": "scalar"
                 }
               },
-              "title": {
+              "name": {
                 "nullable": false,
                 "type": {
                   "codecId": "sql/varchar@1",
@@ -62,65 +119,92 @@
                     "length": 191
                   }
                 }
-              },
-              "updatedAt": {
-                "nullable": false,
-                "type": {
-                  "codecId": "mysql/datetime@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "precision": 3
-                  }
-                }
               }
             },
             "relations": {
-              "author": {
-                "cardinality": "N:1",
-                "nullable": false,
+              "ships": {
+                "cardinality": "1:N",
                 "on": {
                   "localFields": [
-                    "authorId"
+                    "id"
                   ],
                   "targetFields": [
-                    "id"
+                    "categoryId"
                   ]
                 },
                 "to": {
-                  "model": "User",
+                  "model": "Ship",
                   "namespace": "__unbound__"
                 }
               }
             },
             "storage": {
               "fields": {
-                "authorId": {
-                  "column": "authorId"
-                },
-                "content": {
-                  "column": "content"
-                },
-                "createdAt": {
-                  "column": "createdAt"
-                },
                 "id": {
-                  "column": "id"
+                  "column": "category_id"
                 },
-                "title": {
-                  "column": "title"
-                },
-                "updatedAt": {
-                  "column": "updatedAt"
+                "name": {
+                  "column": "category_name"
                 }
               },
               "namespaceId": "__unbound__",
-              "table": "Post"
+              "table": "categories"
             }
           },
-          "User": {
+          "Club": {
             "fields": {
-              "createdAt": {
+              "id": {
                 "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              }
+            },
+            "relations": {
+              "skippers": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "clubId"
+                  ]
+                },
+                "to": {
+                  "model": "Skipper",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "id": {
+                  "column": "club_id"
+                },
+                "name": {
+                  "column": "club_name"
+                }
+              },
+              "namespaceId": "__unbound__",
+              "table": "clubs"
+            }
+          },
+          "EquipMember": {
+            "fields": {
+              "birthday": {
+                "nullable": true,
                 "type": {
                   "codecId": "mysql/datetime@1",
                   "kind": "scalar",
@@ -129,14 +213,18 @@
                   }
                 }
               },
-              "email": {
+              "equipageId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "sql/varchar@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "length": 191
-                  }
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "genderId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
                 }
               },
               "id": {
@@ -147,27 +235,7 @@
                 }
               },
               "name": {
-                "nullable": true,
-                "type": {
-                  "codecId": "sql/varchar@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "length": 191
-                  }
-                }
-              },
-              "updatedAt": {
                 "nullable": false,
-                "type": {
-                  "codecId": "mysql/datetime@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "precision": 3
-                  }
-                }
-              },
-              "username": {
-                "nullable": true,
                 "type": {
                   "codecId": "sql/varchar@1",
                   "kind": "scalar",
@@ -178,45 +246,1035 @@
               }
             },
             "relations": {
-              "posts": {
-                "cardinality": "1:N",
+              "equipage": {
+                "cardinality": "N:1",
+                "nullable": false,
                 "on": {
                   "localFields": [
-                    "id"
+                    "equipageId"
                   ],
                   "targetFields": [
-                    "authorId"
+                    "id"
                   ]
                 },
                 "to": {
-                  "model": "Post",
+                  "model": "Equipage",
+                  "namespace": "__unbound__"
+                }
+              },
+              "gender": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "genderId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Gender",
                   "namespace": "__unbound__"
                 }
               }
             },
             "storage": {
               "fields": {
-                "createdAt": {
-                  "column": "createdAt"
+                "birthday": {
+                  "column": "equip_member_birthday"
                 },
-                "email": {
-                  "column": "email"
+                "equipageId": {
+                  "column": "equipage_id"
+                },
+                "genderId": {
+                  "column": "gender_id"
                 },
                 "id": {
-                  "column": "id"
+                  "column": "equip_member_id"
                 },
                 "name": {
-                  "column": "name"
-                },
-                "updatedAt": {
-                  "column": "updatedAt"
-                },
-                "username": {
-                  "column": "username"
+                  "column": "equip_member_name"
                 }
               },
               "namespaceId": "__unbound__",
-              "table": "User"
+              "table": "equip_members"
+            }
+          },
+          "Equipage": {
+            "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              },
+              "skipperId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "equipMembers": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "equipageId"
+                  ]
+                },
+                "to": {
+                  "model": "EquipMember",
+                  "namespace": "__unbound__"
+                }
+              },
+              "ships": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "equipageId"
+                  ]
+                },
+                "to": {
+                  "model": "Ship",
+                  "namespace": "__unbound__"
+                }
+              },
+              "skipper": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "skipperId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Skipper",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "id": {
+                  "column": "equipage_id"
+                },
+                "name": {
+                  "column": "equipage_name"
+                },
+                "skipperId": {
+                  "column": "skipper_id"
+                }
+              },
+              "namespaceId": "__unbound__",
+              "table": "equipages"
+            }
+          },
+          "Gender": {
+            "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              }
+            },
+            "relations": {
+              "equipMembers": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "genderId"
+                  ]
+                },
+                "to": {
+                  "model": "EquipMember",
+                  "namespace": "__unbound__"
+                }
+              },
+              "skippers": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "genderId"
+                  ]
+                },
+                "to": {
+                  "model": "Skipper",
+                  "namespace": "__unbound__"
+                }
+              },
+              "sponsors": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "genderId"
+                  ]
+                },
+                "to": {
+                  "model": "Sponsor",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "id": {
+                  "column": "gender_id"
+                },
+                "name": {
+                  "column": "gender_name"
+                }
+              },
+              "namespaceId": "__unbound__",
+              "table": "genders"
+            }
+          },
+          "Point": {
+            "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "value": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "rankings": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "pointId"
+                  ]
+                },
+                "to": {
+                  "model": "Ranking",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "id": {
+                  "column": "point_id"
+                },
+                "value": {
+                  "column": "point_value"
+                }
+              },
+              "namespaceId": "__unbound__",
+              "table": "points"
+            }
+          },
+          "Port": {
+            "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "imageUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              }
+            },
+            "relations": {
+              "finishingStages": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "finishingPortId"
+                  ]
+                },
+                "to": {
+                  "model": "Stage",
+                  "namespace": "__unbound__"
+                }
+              },
+              "startingStages": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "startingPortId"
+                  ]
+                },
+                "to": {
+                  "model": "Stage",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "id": {
+                  "column": "port_id"
+                },
+                "imageUrl": {
+                  "column": "image_url"
+                },
+                "name": {
+                  "column": "port_name"
+                }
+              },
+              "namespaceId": "__unbound__",
+              "table": "ports"
+            }
+          },
+          "Ranking": {
+            "fields": {
+              "finishPosition": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "pointId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "raceStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/enum@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "RaceStatus",
+                  "namespaceId": "__unbound__",
+                  "plane": "domain"
+                }
+              },
+              "shipId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "stageId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "point": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "pointId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Point",
+                  "namespace": "__unbound__"
+                }
+              },
+              "ship": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "shipId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Ship",
+                  "namespace": "__unbound__"
+                }
+              },
+              "stage": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "stageId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Stage",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "finishPosition": {
+                  "column": "finish_position"
+                },
+                "id": {
+                  "column": "ranking_id"
+                },
+                "pointId": {
+                  "column": "point_id"
+                },
+                "raceStatus": {
+                  "column": "race_status"
+                },
+                "shipId": {
+                  "column": "ship_id"
+                },
+                "stageId": {
+                  "column": "stage_id"
+                }
+              },
+              "namespaceId": "__unbound__",
+              "table": "rankings"
+            }
+          },
+          "Ship": {
+            "fields": {
+              "categoryId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "equipageId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              },
+              "shipSize": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/decimal@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 65,
+                    "scale": 30
+                  }
+                }
+              }
+            },
+            "relations": {
+              "category": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "categoryId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Category",
+                  "namespace": "__unbound__"
+                }
+              },
+              "equipage": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "equipageId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Equipage",
+                  "namespace": "__unbound__"
+                }
+              },
+              "rankings": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "shipId"
+                  ]
+                },
+                "to": {
+                  "model": "Ranking",
+                  "namespace": "__unbound__"
+                }
+              },
+              "shipSponsors": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "shipId"
+                  ]
+                },
+                "to": {
+                  "model": "ShipSponsor",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "categoryId": {
+                  "column": "category_id"
+                },
+                "equipageId": {
+                  "column": "equipage_id"
+                },
+                "id": {
+                  "column": "ship_id"
+                },
+                "name": {
+                  "column": "ship_name"
+                },
+                "shipSize": {
+                  "column": "ship_size"
+                }
+              },
+              "namespaceId": "__unbound__",
+              "table": "ships"
+            }
+          },
+          "ShipSponsor": {
+            "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "shipId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "spentMoney": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mysql/decimal@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 65,
+                    "scale": 30
+                  }
+                }
+              },
+              "sponsorId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "ship": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "shipId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Ship",
+                  "namespace": "__unbound__"
+                }
+              },
+              "sponsor": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "sponsorId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Sponsor",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "id": {
+                  "column": "ship_sponsor_id"
+                },
+                "shipId": {
+                  "column": "ship_id"
+                },
+                "spentMoney": {
+                  "column": "spent_money"
+                },
+                "sponsorId": {
+                  "column": "sponsor_id"
+                }
+              },
+              "namespaceId": "__unbound__",
+              "table": "ship_sponsors"
+            }
+          },
+          "Skipper": {
+            "fields": {
+              "birthday": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/datetime@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "clubId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "genderId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              }
+            },
+            "relations": {
+              "club": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "clubId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Club",
+                  "namespace": "__unbound__"
+                }
+              },
+              "equipages": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "skipperId"
+                  ]
+                },
+                "to": {
+                  "model": "Equipage",
+                  "namespace": "__unbound__"
+                }
+              },
+              "gender": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "genderId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Gender",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "birthday": {
+                  "column": "birthday"
+                },
+                "clubId": {
+                  "column": "club_id"
+                },
+                "genderId": {
+                  "column": "gender_id"
+                },
+                "id": {
+                  "column": "skipper_id"
+                },
+                "name": {
+                  "column": "skipper_name"
+                }
+              },
+              "namespaceId": "__unbound__",
+              "table": "skippers"
+            }
+          },
+          "Sponsor": {
+            "fields": {
+              "genderId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              }
+            },
+            "relations": {
+              "gender": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "genderId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Gender",
+                  "namespace": "__unbound__"
+                }
+              },
+              "shipSponsors": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "sponsorId"
+                  ]
+                },
+                "to": {
+                  "model": "ShipSponsor",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "genderId": {
+                  "column": "gender_id"
+                },
+                "id": {
+                  "column": "sponsor_id"
+                },
+                "name": {
+                  "column": "sponsor_name"
+                }
+              },
+              "namespaceId": "__unbound__",
+              "table": "sponsors"
+            }
+          },
+          "Stage": {
+            "fields": {
+              "date": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/datetime@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "finishingPortId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              },
+              "stageType": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/enum@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "StageType",
+                  "namespaceId": "__unbound__",
+                  "plane": "domain"
+                }
+              },
+              "startingPortId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/int@1",
+                  "kind": "scalar"
+                }
+              },
+              "time": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/datetime@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              }
+            },
+            "relations": {
+              "finishingPort": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "finishingPortId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Port",
+                  "namespace": "__unbound__"
+                }
+              },
+              "rankings": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "stageId"
+                  ]
+                },
+                "to": {
+                  "model": "Ranking",
+                  "namespace": "__unbound__"
+                }
+              },
+              "startingPort": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "startingPortId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Port",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "date": {
+                  "column": "stage_date"
+                },
+                "finishingPortId": {
+                  "column": "finishing_port"
+                },
+                "id": {
+                  "column": "stage_id"
+                },
+                "name": {
+                  "column": "stage_name"
+                },
+                "stageType": {
+                  "column": "stage_type"
+                },
+                "startingPortId": {
+                  "column": "starting_port"
+                },
+                "time": {
+                  "column": "stage_time"
+                }
+              },
+              "namespaceId": "__unbound__",
+              "table": "stages"
             }
           }
         }
@@ -228,34 +1286,9 @@
       "__unbound__": {
         "entries": {
           "table": {
-            "Post": {
+            "categories": {
               "columns": {
-                "authorId": {
-                  "codecId": "mysql/int@1",
-                  "dataType": "mysql/int",
-                  "nullable": false
-                },
-                "content": {
-                  "codecId": "sql/varchar@1",
-                  "dataType": "mysql/varchar",
-                  "nullable": true,
-                  "typeParams": {
-                    "length": 191
-                  }
-                },
-                "createdAt": {
-                  "codecId": "mysql/datetime@1",
-                  "dataType": "mysql/datetime",
-                  "default": {
-                    "expression": "now()",
-                    "kind": "function"
-                  },
-                  "nullable": false,
-                  "typeParams": {
-                    "precision": 3
-                  }
-                },
-                "id": {
+                "category_id": {
                   "codecId": "mysql/int@1",
                   "dataType": "mysql/int",
                   "default": {
@@ -264,112 +1297,10 @@
                   },
                   "nullable": false
                 },
-                "title": {
+                "category_name": {
                   "codecId": "sql/varchar@1",
                   "dataType": "mysql/varchar",
                   "nullable": false,
-                  "typeParams": {
-                    "length": 191
-                  }
-                },
-                "updatedAt": {
-                  "codecId": "mysql/datetime@1",
-                  "dataType": "mysql/datetime",
-                  "nullable": false,
-                  "typeParams": {
-                    "precision": 3
-                  }
-                }
-              },
-              "foreignKeys": [
-                {
-                  "index": {
-                    "name": "Post_authorId_idx_e47547ed"
-                  },
-                  "source": {
-                    "columns": [
-                      "authorId"
-                    ],
-                    "namespaceId": "__unbound__",
-                    "tableName": "Post"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "__unbound__",
-                    "tableName": "User"
-                  }
-                }
-              ],
-              "indexes": [
-                {
-                  "columns": [
-                    "authorId"
-                  ],
-                  "name": "Post_authorId_idx_e47547ed",
-                  "prefix": "Post_authorId_idx",
-                  "unique": false
-                }
-              ],
-              "primaryKey": {
-                "columns": [
-                  "id"
-                ]
-              },
-              "uniques": []
-            },
-            "User": {
-              "columns": {
-                "createdAt": {
-                  "codecId": "mysql/datetime@1",
-                  "dataType": "mysql/datetime",
-                  "default": {
-                    "expression": "now()",
-                    "kind": "function"
-                  },
-                  "nullable": false,
-                  "typeParams": {
-                    "precision": 3
-                  }
-                },
-                "email": {
-                  "codecId": "sql/varchar@1",
-                  "dataType": "mysql/varchar",
-                  "nullable": false,
-                  "typeParams": {
-                    "length": 191
-                  }
-                },
-                "id": {
-                  "codecId": "mysql/int@1",
-                  "dataType": "mysql/int",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
-                  "nullable": false
-                },
-                "name": {
-                  "codecId": "sql/varchar@1",
-                  "dataType": "mysql/varchar",
-                  "nullable": true,
-                  "typeParams": {
-                    "length": 191
-                  }
-                },
-                "updatedAt": {
-                  "codecId": "mysql/datetime@1",
-                  "dataType": "mysql/datetime",
-                  "nullable": false,
-                  "typeParams": {
-                    "precision": 3
-                  }
-                },
-                "username": {
-                  "codecId": "sql/varchar@1",
-                  "dataType": "mysql/varchar",
-                  "nullable": true,
                   "typeParams": {
                     "length": 191
                   }
@@ -379,15 +1310,975 @@
               "indexes": [],
               "primaryKey": {
                 "columns": [
-                  "id"
+                  "category_id"
+                ]
+              },
+              "uniques": []
+            },
+            "clubs": {
+              "columns": {
+                "club_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "club_name": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "mysql/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "club_id"
+                ]
+              },
+              "uniques": []
+            },
+            "equip_members": {
+              "columns": {
+                "equip_member_birthday": {
+                  "codecId": "mysql/datetime@1",
+                  "dataType": "mysql/datetime",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "equip_member_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "equip_member_name": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "mysql/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 191
+                  }
+                },
+                "equipage_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                },
+                "gender_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "equip_members_gender_id_idx_091f0295"
+                  },
+                  "source": {
+                    "columns": [
+                      "gender_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "equip_members"
+                  },
+                  "target": {
+                    "columns": [
+                      "gender_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "genders"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "equip_members_equipage_id_idx_2b85ab88"
+                  },
+                  "source": {
+                    "columns": [
+                      "equipage_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "equip_members"
+                  },
+                  "target": {
+                    "columns": [
+                      "equipage_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "equipages"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "equipage_id"
+                  ],
+                  "name": "equip_members_equipage_id_idx_2b85ab88",
+                  "prefix": "equip_members_equipage_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "gender_id"
+                  ],
+                  "name": "equip_members_gender_id_idx_091f0295",
+                  "prefix": "equip_members_gender_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "equip_member_id"
+                ]
+              },
+              "uniques": []
+            },
+            "equipages": {
+              "columns": {
+                "equipage_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "equipage_name": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "mysql/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 191
+                  }
+                },
+                "skipper_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "equipages_skipper_id_idx_4bbc4dbb"
+                  },
+                  "source": {
+                    "columns": [
+                      "skipper_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "equipages"
+                  },
+                  "target": {
+                    "columns": [
+                      "skipper_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "skippers"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "skipper_id"
+                  ],
+                  "name": "equipages_skipper_id_idx_4bbc4dbb",
+                  "prefix": "equipages_skipper_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "equipage_id"
+                ]
+              },
+              "uniques": []
+            },
+            "genders": {
+              "columns": {
+                "gender_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "gender_name": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "mysql/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "gender_id"
+                ]
+              },
+              "uniques": []
+            },
+            "points": {
+              "columns": {
+                "point_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "point_value": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "point_id"
+                ]
+              },
+              "uniques": []
+            },
+            "ports": {
+              "columns": {
+                "image_url": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "mysql/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 191
+                  }
+                },
+                "port_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "port_name": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "mysql/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "port_id"
+                ]
+              },
+              "uniques": []
+            },
+            "rankings": {
+              "columns": {
+                "finish_position": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": true
+                },
+                "point_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": true
+                },
+                "race_status": {
+                  "codecId": "mysql/enum@1",
+                  "dataType": "mysql/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "FINISHED"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "values": [
+                      "FINISHED",
+                      "DNF",
+                      "DNS",
+                      "DSQ"
+                    ]
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "RaceStatus",
+                    "namespaceId": "__unbound__",
+                    "plane": "storage"
+                  }
+                },
+                "ranking_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "ship_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                },
+                "stage_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "rankings_stage_id_idx_1ce9a73f"
+                  },
+                  "source": {
+                    "columns": [
+                      "stage_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "rankings"
+                  },
+                  "target": {
+                    "columns": [
+                      "stage_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "stages"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "rankings_ship_id_idx_dee46406"
+                  },
+                  "source": {
+                    "columns": [
+                      "ship_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "rankings"
+                  },
+                  "target": {
+                    "columns": [
+                      "ship_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "ships"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "rankings_point_id_idx_7cca0fc0"
+                  },
+                  "source": {
+                    "columns": [
+                      "point_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "rankings"
+                  },
+                  "target": {
+                    "columns": [
+                      "point_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "points"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "point_id"
+                  ],
+                  "name": "rankings_point_id_idx_7cca0fc0",
+                  "prefix": "rankings_point_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "ship_id"
+                  ],
+                  "name": "rankings_ship_id_idx_dee46406",
+                  "prefix": "rankings_ship_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "stage_id"
+                  ],
+                  "name": "rankings_stage_id_idx_1ce9a73f",
+                  "prefix": "rankings_stage_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "ranking_id"
                 ]
               },
               "uniques": [
                 {
                   "columns": [
-                    "email"
+                    "stage_id",
+                    "ship_id"
                   ]
                 }
+              ]
+            },
+            "ship_sponsors": {
+              "columns": {
+                "ship_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                },
+                "ship_sponsor_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "spent_money": {
+                  "codecId": "mysql/decimal@1",
+                  "dataType": "mysql/decimal",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 65,
+                    "scale": 30
+                  }
+                },
+                "sponsor_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "ship_sponsors_ship_id_idx_dee46406"
+                  },
+                  "source": {
+                    "columns": [
+                      "ship_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "ship_sponsors"
+                  },
+                  "target": {
+                    "columns": [
+                      "ship_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "ships"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "ship_sponsors_sponsor_id_idx_5dec6ff5"
+                  },
+                  "source": {
+                    "columns": [
+                      "sponsor_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "ship_sponsors"
+                  },
+                  "target": {
+                    "columns": [
+                      "sponsor_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "sponsors"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "ship_id"
+                  ],
+                  "name": "ship_sponsors_ship_id_idx_dee46406",
+                  "prefix": "ship_sponsors_ship_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "sponsor_id"
+                  ],
+                  "name": "ship_sponsors_sponsor_id_idx_5dec6ff5",
+                  "prefix": "ship_sponsors_sponsor_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "ship_sponsor_id"
+                ]
+              },
+              "uniques": []
+            },
+            "ships": {
+              "columns": {
+                "category_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                },
+                "equipage_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                },
+                "ship_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "ship_name": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "mysql/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 191
+                  }
+                },
+                "ship_size": {
+                  "codecId": "mysql/decimal@1",
+                  "dataType": "mysql/decimal",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 65,
+                    "scale": 30
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "ships_category_id_idx_da7213d4"
+                  },
+                  "source": {
+                    "columns": [
+                      "category_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "ships"
+                  },
+                  "target": {
+                    "columns": [
+                      "category_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "categories"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "ships_equipage_id_idx_2b85ab88"
+                  },
+                  "source": {
+                    "columns": [
+                      "equipage_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "ships"
+                  },
+                  "target": {
+                    "columns": [
+                      "equipage_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "equipages"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "category_id"
+                  ],
+                  "name": "ships_category_id_idx_da7213d4",
+                  "prefix": "ships_category_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "equipage_id"
+                  ],
+                  "name": "ships_equipage_id_idx_2b85ab88",
+                  "prefix": "ships_equipage_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "ship_id"
+                ]
+              },
+              "uniques": []
+            },
+            "skippers": {
+              "columns": {
+                "birthday": {
+                  "codecId": "mysql/datetime@1",
+                  "dataType": "mysql/datetime",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "club_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": true
+                },
+                "gender_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                },
+                "skipper_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "skipper_name": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "mysql/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "skippers_gender_id_idx_091f0295"
+                  },
+                  "source": {
+                    "columns": [
+                      "gender_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "skippers"
+                  },
+                  "target": {
+                    "columns": [
+                      "gender_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "genders"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "skippers_club_id_idx_21e49689"
+                  },
+                  "source": {
+                    "columns": [
+                      "club_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "skippers"
+                  },
+                  "target": {
+                    "columns": [
+                      "club_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "clubs"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "club_id"
+                  ],
+                  "name": "skippers_club_id_idx_21e49689",
+                  "prefix": "skippers_club_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "gender_id"
+                  ],
+                  "name": "skippers_gender_id_idx_091f0295",
+                  "prefix": "skippers_gender_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "skipper_id"
+                ]
+              },
+              "uniques": []
+            },
+            "sponsors": {
+              "columns": {
+                "gender_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                },
+                "sponsor_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "sponsor_name": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "mysql/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "sponsors_gender_id_idx_091f0295"
+                  },
+                  "source": {
+                    "columns": [
+                      "gender_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "sponsors"
+                  },
+                  "target": {
+                    "columns": [
+                      "gender_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "genders"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "gender_id"
+                  ],
+                  "name": "sponsors_gender_id_idx_091f0295",
+                  "prefix": "sponsors_gender_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "sponsor_id"
+                ]
+              },
+              "uniques": []
+            },
+            "stages": {
+              "columns": {
+                "finishing_port": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                },
+                "stage_date": {
+                  "codecId": "mysql/datetime@1",
+                  "dataType": "mysql/datetime",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "stage_id": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "stage_name": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "mysql/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 191
+                  }
+                },
+                "stage_time": {
+                  "codecId": "mysql/datetime@1",
+                  "dataType": "mysql/datetime",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "stage_type": {
+                  "codecId": "mysql/enum@1",
+                  "dataType": "mysql/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "Heat"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "values": [
+                      "Heat",
+                      "Semifinal",
+                      "Final"
+                    ]
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "StageType",
+                    "namespaceId": "__unbound__",
+                    "plane": "storage"
+                  }
+                },
+                "starting_port": {
+                  "codecId": "mysql/int@1",
+                  "dataType": "mysql/int",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "stages_starting_port_idx_7232cc90"
+                  },
+                  "source": {
+                    "columns": [
+                      "starting_port"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "stages"
+                  },
+                  "target": {
+                    "columns": [
+                      "port_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "ports"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "stages_finishing_port_idx_ec971b55"
+                  },
+                  "source": {
+                    "columns": [
+                      "finishing_port"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "stages"
+                  },
+                  "target": {
+                    "columns": [
+                      "port_id"
+                    ],
+                    "namespaceId": "__unbound__",
+                    "tableName": "ports"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "finishing_port"
+                  ],
+                  "name": "stages_finishing_port_idx_ec971b55",
+                  "prefix": "stages_finishing_port_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "starting_port"
+                  ],
+                  "name": "stages_starting_port_idx_7232cc90",
+                  "prefix": "stages_starting_port_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "stage_id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "stage_date",
+                    "stage_time"
+                  ]
+                }
+              ]
+            }
+          },
+          "valueSet": {
+            "RaceStatus": {
+              "kind": "valueSet",
+              "values": [
+                "FINISHED",
+                "DNF",
+                "DNS",
+                "DSQ"
+              ]
+            },
+            "StageType": {
+              "kind": "valueSet",
+              "values": [
+                "Heat",
+                "Semifinal",
+                "Final"
               ]
             }
           }
@@ -395,66 +2286,7 @@
         "id": "__unbound__"
       }
     },
-    "storageHash": "b79a338d0cb4947e5e5196dccfc66056c75df0047d50d30c73d247c55d98ea65"
-  },
-  "execution": {
-    "executionHash": "cd95b7242e7b62e7ae3034802f0768b948cfaf9c4a6f2a6d78614cc2311d0362",
-    "mutations": {
-      "defaults": [
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "Post",
-            "field": "createdAt",
-            "namespace": "__unbound__"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "onUpdate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "Post",
-            "field": "updatedAt",
-            "namespace": "__unbound__"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "User",
-            "field": "createdAt",
-            "namespace": "__unbound__"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "onUpdate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "User",
-            "field": "updatedAt",
-            "namespace": "__unbound__"
-          }
-        }
-      ]
-    }
+    "storageHash": "314a51e4d64d8023197df5447802540ed43758bd229bf3b53c9b0a0f9146e255"
   },
   "capabilities": {
     "sql": {
@@ -462,10 +2294,8 @@
       "enums": true,
       "foreignKeys": true,
       "jsonAgg": true,
-      "jsonAggWithoutTruncation": true,
       "limit": true,
-      "orderBy": true,
-      "outerReferencesInDerivedTables": true
+      "orderBy": true
     }
   },
   "extensions": {},

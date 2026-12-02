@@ -1,8 +1,8 @@
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import { ZodError } from 'zod';
 import { healthRouter } from './routes/health.routes.js';
+import { errorMiddleware } from './middlewares/error.middleware.js';
 
 const app = express();
 
@@ -12,17 +12,6 @@ app.use(express.json());
 
 app.use('/api/health', healthRouter);
 
-app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
-  if (err instanceof ZodError) {
-    res.status(400).json({
-      message: 'Validation failed',
-      errors: err.flatten().fieldErrors,
-    });
-    return;
-  }
-
-  console.error(err);
-  res.status(500).json({ message: 'Internal server error' });
-});
+app.use(errorMiddleware);
 
 export { app };

@@ -1,13 +1,9 @@
-import { Router, Request, Response } from 'express';
+import { Router } from 'express';
+import { HealthController } from '../controllers/health.controller.js';
 
 const healthRouter = Router();
+const healthController = new HealthController();
 
-healthRouter.get('/', (_req: Request, res: Response) => {
-  res.status(200).json({
-    status: 'ok',
-    uptime: process.uptime(),
-    timestamp: new Date().toISOString(),
-  });
-});
+healthRouter.get('/', healthController.check);
 
 export { healthRouter };
