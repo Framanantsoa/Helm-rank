@@ -16,7 +16,7 @@ import type {
 } from '@prisma/orm-mariadb/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'314a51e4d64d8023197df5447802540ed43758bd229bf3b53c9b0a0f9146e255'>;
+  StorageHashBase<'d20855bb48d01dad7809629be6b117de11b722794a07c162a36fa5bbc99ac494'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'c3165876e6069b3fd8cde4fadadb0b534082345d678b2c81c8c83e9225ce21d8'>;
@@ -357,13 +357,16 @@ export namespace Models {
     readonly [RelationKeys]?: 'gender' | 'shipSponsors';
   };
   export type Stage = {
-    date: FieldOutputTypes['__unbound__']['Stage']['date'];
+    createdAt: FieldOutputTypes['__unbound__']['Stage']['createdAt'];
+    deletedAt: FieldOutputTypes['__unbound__']['Stage']['deletedAt'];
     finishingPortId: FieldOutputTypes['__unbound__']['Stage']['finishingPortId'];
     id: FieldOutputTypes['__unbound__']['Stage']['id'];
     name: FieldOutputTypes['__unbound__']['Stage']['name'];
+    scheduledAt: FieldOutputTypes['__unbound__']['Stage']['scheduledAt'];
     stageType: FieldOutputTypes['__unbound__']['Stage']['stageType'];
     startingPortId: FieldOutputTypes['__unbound__']['Stage']['startingPortId'];
-    time: FieldOutputTypes['__unbound__']['Stage']['time'];
+    timezoneOffset: FieldOutputTypes['__unbound__']['Stage']['timezoneOffset'];
+    updatedAt: FieldOutputTypes['__unbound__']['Stage']['updatedAt'];
     finishingPort: Port;
     rankings: Ranking[];
     startingPort: Port;
@@ -1072,13 +1075,28 @@ type ContractBase = Omit<
             };
             readonly stages: {
               columns: {
+                readonly created_at: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly deleted_at: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
                 readonly finishing_port: {
                   readonly dataType: 'mysql/int';
                   readonly codecId: 'mysql/int@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly stage_date: {
+                readonly scheduled_at: {
                   readonly dataType: 'mysql/datetime';
                   readonly codecId: 'mysql/datetime@1';
                   readonly nullable: false;
@@ -1102,13 +1120,6 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly length: 191 };
                   readonly many: false;
                 };
-                readonly stage_time: {
-                  readonly dataType: 'mysql/datetime';
-                  readonly codecId: 'mysql/datetime@1';
-                  readonly nullable: false;
-                  readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
                 readonly stage_type: {
                   readonly dataType: 'mysql/enum';
                   readonly codecId: 'mysql/enum@1';
@@ -1126,9 +1137,28 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly timezone_offset: {
+                  readonly dataType: 'mysql/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'sql/varchar@1', '+00:00'>;
+                  };
+                  readonly typeParams: { readonly length: 191 };
+                  readonly many: false;
+                };
+                readonly updated_at: {
+                  readonly dataType: 'mysql/datetime';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
               };
               primaryKey: { readonly columns: readonly ['stage_id'] };
-              uniques: readonly [{ readonly columns: readonly ['stage_date', 'stage_time'] }];
+              uniques: readonly [{ readonly columns: readonly ['scheduled_at'] }];
               indexes: readonly [
                 {
                   readonly name: 'stages_finishing_port_idx_ec971b55';
@@ -1952,8 +1982,16 @@ type ContractBase = Omit<
           };
           readonly Stage: {
             readonly fields: {
-              readonly date: {
+              readonly createdAt: {
                 readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly deletedAt: {
+                readonly nullable: true;
                 readonly type: {
                   readonly kind: 'scalar';
                   readonly codecId: 'mysql/datetime@1';
@@ -1976,6 +2014,14 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly length: 191 };
                 };
               };
+              readonly scheduledAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'mysql/datetime@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
               readonly stageType: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/enum@1' };
@@ -1984,7 +2030,15 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mysql/int@1' };
               };
-              readonly time: {
+              readonly timezoneOffset: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 191 };
+                };
+              };
+              readonly updatedAt: {
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
@@ -2034,13 +2088,16 @@ type ContractBase = Omit<
               readonly table: 'stages';
               readonly namespaceId: '__unbound__';
               readonly fields: {
-                readonly date: { readonly column: 'stage_date' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly deletedAt: { readonly column: 'deleted_at' };
                 readonly finishingPortId: { readonly column: 'finishing_port' };
                 readonly id: { readonly column: 'stage_id' };
                 readonly name: { readonly column: 'stage_name' };
+                readonly scheduledAt: { readonly column: 'scheduled_at' };
                 readonly stageType: { readonly column: 'stage_type' };
                 readonly startingPortId: { readonly column: 'starting_port' };
-                readonly time: { readonly column: 'stage_time' };
+                readonly timezoneOffset: { readonly column: 'timezone_offset' };
+                readonly updatedAt: { readonly column: 'updated_at' };
               };
             };
           };

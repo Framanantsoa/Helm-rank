@@ -44,16 +44,19 @@ model Club {
 model Stage {
   id              Int       @id @default(autoincrement()) @map("stage_id")
   name            String    @map("stage_name")
-  date            DateTime  @map("stage_date")
-  time            DateTime  @map("stage_time")
+  scheduledAt     DateTime  @map("scheduled_at")
+  timezoneOffset  String    @default("+00:00") @map("timezone_offset")
   startingPortId  Int       @map("starting_port")
   finishingPortId Int       @map("finishing_port")
   stageType       StageType @default(Heat) @map("stage_type")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @default(now()) @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
   startingPort    Port      @relation("StartingPort", fields: [startingPortId], references: [id])
   finishingPort   Port      @relation("FinishingPort", fields: [finishingPortId], references: [id])
   rankings        Ranking[]
 
-  @@unique([date, time])
+  @@unique([scheduledAt])
   @@map("stages")
 }
 

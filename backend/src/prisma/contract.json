@@ -1135,8 +1135,18 @@
           },
           "Stage": {
             "fields": {
-              "date": {
+              "createdAt": {
                 "nullable": false,
+                "type": {
+                  "codecId": "mysql/datetime@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "deletedAt": {
+                "nullable": true,
                 "type": {
                   "codecId": "mysql/datetime@1",
                   "kind": "scalar",
@@ -1169,6 +1179,16 @@
                   }
                 }
               },
+              "scheduledAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mysql/datetime@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
               "stageType": {
                 "nullable": false,
                 "type": {
@@ -1189,7 +1209,17 @@
                   "kind": "scalar"
                 }
               },
-              "time": {
+              "timezoneOffset": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 191
+                  }
+                }
+              },
+              "updatedAt": {
                 "nullable": false,
                 "type": {
                   "codecId": "mysql/datetime@1",
@@ -1251,8 +1281,11 @@
             },
             "storage": {
               "fields": {
-                "date": {
-                  "column": "stage_date"
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "deletedAt": {
+                  "column": "deleted_at"
                 },
                 "finishingPortId": {
                   "column": "finishing_port"
@@ -1263,14 +1296,20 @@
                 "name": {
                   "column": "stage_name"
                 },
+                "scheduledAt": {
+                  "column": "scheduled_at"
+                },
                 "stageType": {
                   "column": "stage_type"
                 },
                 "startingPortId": {
                   "column": "starting_port"
                 },
-                "time": {
-                  "column": "stage_time"
+                "timezoneOffset": {
+                  "column": "timezone_offset"
+                },
+                "updatedAt": {
+                  "column": "updated_at"
                 }
               },
               "namespaceId": "__unbound__",
@@ -2124,12 +2163,32 @@
             },
             "stages": {
               "columns": {
+                "created_at": {
+                  "codecId": "mysql/datetime@1",
+                  "dataType": "mysql/datetime",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "deleted_at": {
+                  "codecId": "mysql/datetime@1",
+                  "dataType": "mysql/datetime",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
                 "finishing_port": {
                   "codecId": "mysql/int@1",
                   "dataType": "mysql/int",
                   "nullable": false
                 },
-                "stage_date": {
+                "scheduled_at": {
                   "codecId": "mysql/datetime@1",
                   "dataType": "mysql/datetime",
                   "nullable": false,
@@ -2152,14 +2211,6 @@
                   "nullable": false,
                   "typeParams": {
                     "length": 191
-                  }
-                },
-                "stage_time": {
-                  "codecId": "mysql/datetime@1",
-                  "dataType": "mysql/datetime",
-                  "nullable": false,
-                  "typeParams": {
-                    "precision": 3
                   }
                 },
                 "stage_type": {
@@ -2188,6 +2239,30 @@
                   "codecId": "mysql/int@1",
                   "dataType": "mysql/int",
                   "nullable": false
+                },
+                "timezone_offset": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "mysql/varchar",
+                  "default": {
+                    "kind": "literal",
+                    "value": "+00:00"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 191
+                  }
+                },
+                "updated_at": {
+                  "codecId": "mysql/datetime@1",
+                  "dataType": "mysql/datetime",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "foreignKeys": [
@@ -2256,8 +2331,7 @@
               "uniques": [
                 {
                   "columns": [
-                    "stage_date",
-                    "stage_time"
+                    "scheduled_at"
                   ]
                 }
               ]
@@ -2286,7 +2360,7 @@
         "id": "__unbound__"
       }
     },
-    "storageHash": "314a51e4d64d8023197df5447802540ed43758bd229bf3b53c9b0a0f9146e255"
+    "storageHash": "d20855bb48d01dad7809629be6b117de11b722794a07c162a36fa5bbc99ac494"
   },
   "capabilities": {
     "sql": {

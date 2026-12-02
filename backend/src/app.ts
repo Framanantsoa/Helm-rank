@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { healthRouter } from './routes/health.routes.js';
 import { errorMiddleware } from './middlewares/error.middleware.js';
 import { AppError } from './utils/api-response.js';
+import { stageRouter } from './routes/stage.routes.js';
 
 const allowedOrigins = (process.env['CORS_ORIGIN']
  ?? 'http://localhost:5173')
@@ -35,6 +36,7 @@ app.use(express.json());
 
 // Route preffixes
 app.use('/api/health', healthRouter);
+app.use('/api/stages', stageRouter);
 
 app.use(errorMiddleware);
 

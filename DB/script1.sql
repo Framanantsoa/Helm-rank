@@ -121,6 +121,23 @@ ALTER TABLE rankings ADD COLUMN race_status ENUM('FINISHED', 'DNF', 'DNS', 'DSQ'
 
 ALTER TABLE ports ADD COLUMN image_url VARCHAR(255) NULL;
 
+ALTER TABLE stages
+  ADD COLUMN created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  ADD COLUMN updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  ADD COLUMN deleted_at DATETIME(3) NULL;
+
+ALTER TABLE stages
+  DROP INDEX stage_date,
+  DROP COLUMN stage_date,
+  DROP COLUMN stage_time,
+  ADD COLUMN scheduled_at DATETIME(3) NOT NULL AFTER stage_name,
+  ADD COLUMN timezone_offset VARCHAR(6) NOT NULL DEFAULT '+00:00' AFTER scheduled_at,
+  ADD UNIQUE KEY uq_stages_scheduled_at (scheduled_at);
+
+
+-- INDEXES
+CREATE INDEX idx_stages_deleted_at ON stages (deleted_at);
+
 
 -- VIEWS
 CREATE OR REPLACE VIEW v_rankings AS
