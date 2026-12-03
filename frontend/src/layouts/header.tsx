@@ -6,8 +6,8 @@ import LanguageSwitcher, { type Locale } from '@/components/ui/language-switcher
 const NAV_ITEMS: NavItem[] = [
   { label: 'Overview', to: '/' },
   { label: 'Stages', to: '/stages' },
+  { label: 'Crews', to: '/crews' },
   { label: 'Standings', to: '/standings' },
-  { label: 'Ports', to: '/ports' },
 ];
 
 export default function Header() {

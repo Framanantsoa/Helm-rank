@@ -18,7 +18,7 @@ const allowedOrigins = (process.env['CORS_ORIGIN']
   // CORS configurations
 const corsOptions: CorsOptions = {
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if(!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
       return;
     }

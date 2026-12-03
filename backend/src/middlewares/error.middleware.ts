@@ -8,7 +8,7 @@ export function errorMiddleware(
   res: Response,
   _next: NextFunction,
 ): Response {
-    if (err instanceof AppError) {
+    if(err instanceof AppError) {
         const body: ApiResponseBody<never, unknown> = {
             status: 'error',
             message: err.message,
@@ -16,7 +16,7 @@ export function errorMiddleware(
         };
         return res.status(err.statusCode).json(body);
     }
-    else if (err instanceof ZodError) {
+    else if(err instanceof ZodError) {
         const body: ApiResponseBody<never, unknown> = {
             status: 'error',
             message: 'Validation failed',

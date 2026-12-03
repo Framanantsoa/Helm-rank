@@ -107,22 +107,22 @@ const CATEGORY_BY_UPPER: Record<string, StageCategory> = {
 };
 
 function normalizeCategory(raw?: string): StageCategory {
-  if (!raw) return 'Heat';
+  if(!raw) return 'Heat';
   return CATEGORY_BY_UPPER[raw.trim().toUpperCase()] ?? 'Heat';
 }
 
 function deriveStatus(scheduledDate: Date, now: Date = new Date()): StageStatus {
-  if (!isValid(scheduledDate)) {
+  if(!isValid(scheduledDate)) {
     return 'Scheduled';
   }
 
   // Treat stages within a 4-hour window from start as in progress
   const endWindow = addHours(scheduledDate, 4);
 
-  if (isBefore(now, scheduledDate)) {
+  if(isBefore(now, scheduledDate)) {
     return 'Scheduled';
   }
-  if (isAfter(now, endWindow)) {
+  if(isAfter(now, endWindow)) {
     return 'Completed';
   }
 
@@ -160,12 +160,12 @@ function mapStageRow(item: ApiStageItem, index: number): RaceStage {
 function normalizeStageFieldErrors(
   raw?: Record<string, string[] | undefined>,
 ): StageFieldErrors {
-  if (!raw) return {};
+  if(!raw) return {};
   const mapped: StageFieldErrors = {};
 
   (Object.keys(raw) as string[]).forEach((key) => {
     const messages = raw[key];
-    if (Array.isArray(messages) && messages.length > 0) {
+    if(Array.isArray(messages) && messages.length > 0) {
       mapped[key as StageFieldName] = messages;
     }
   });
@@ -201,13 +201,13 @@ export function useStages() {
 
       setStages(rawList.map(mapStageRow));
     } catch (err: unknown) {
-      if (
+      if(
         axios.isCancel(err) ||
         (err instanceof DOMException && err.name === 'AbortError')
       ) {
         return;
       }
-      if (axios.isAxiosError(err)) {
+      if(axios.isAxiosError(err)) {
         const message =
           (err.response?.data as { message?: string } | undefined)?.message ??
           err.message ??
@@ -217,7 +217,7 @@ export function useStages() {
         setError('Failed to load stages');
       }
     } finally {
-      if (!signal?.aborted) {
+      if(!signal?.aborted) {
         setLoading(false);
       }
     }
@@ -249,14 +249,14 @@ export function useStages() {
           stage: mappedStage,
         };
       } catch (err: unknown) {
-        if (axios.isAxiosError<BackendValidationPayload>(err)) {
+        if(axios.isAxiosError<BackendValidationPayload>(err)) {
           const data = err.response?.data;
           const fieldErrors = normalizeStageFieldErrors(
             data?.errors?.fieldErrors,
           );
           const formErrors = [...(data?.errors?.formErrors ?? [])];
 
-          if (
+          if(
             formErrors.length === 0 &&
             Object.keys(fieldErrors).length === 0
           ) {
@@ -297,7 +297,7 @@ export function useStages() {
         return { ok: true };
       } 
       catch (err: unknown) {
-        if (axios.isAxiosError(err)) {
+        if(axios.isAxiosError(err)) {
           const message =
             (err.response?.data as { message?: string } | undefined)?.message ??
             err.message ??
@@ -337,13 +337,13 @@ export function useStages() {
         },
       };
     } catch (err: unknown) {
-      if (
+      if(
         axios.isCancel(err) ||
         (err instanceof DOMException && err.name === 'AbortError')
       ) {
         return { ok: false };
       }
-      if (axios.isAxiosError(err)) {
+      if(axios.isAxiosError(err)) {
         const message =
           (err.response?.data as { message?: string } | undefined)?.message ??
           err.message ??
@@ -382,14 +382,14 @@ export function useStages() {
         stage: mappedStage,
       };
     } catch (err: unknown) {
-      if (axios.isAxiosError<BackendValidationPayload>(err)) {
+      if(axios.isAxiosError<BackendValidationPayload>(err)) {
         const data = err.response?.data;
         const fieldErrors = normalizeStageFieldErrors(
           data?.errors?.fieldErrors,
         );
         const formErrors = [...(data?.errors?.formErrors ?? [])];
 
-        if (
+        if(
           formErrors.length === 0 &&
           Object.keys(fieldErrors).length === 0
         ) {

@@ -36,7 +36,7 @@ function mapPort(item: ApiPortItem): Port {
 }
 
 function extractErrorMessage(err: unknown, fallback: string): string {
-    if (axios.isAxiosError(err)) {
+    if(axios.isAxiosError(err)) {
         const serverMessage = (err.response?.data as { message?: string } | undefined)
          ?.message;
         return serverMessage || err.message || fallback;

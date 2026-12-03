@@ -4,7 +4,7 @@ interface ListPageHeaderProps {
     headingId: string;
     badge: string;
     title: string;
-    description: string;
+    description?: string;
     countLabel?: string;
     actions?: ReactNode;
 }

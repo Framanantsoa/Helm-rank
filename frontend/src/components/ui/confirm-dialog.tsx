@@ -26,10 +26,10 @@ export default function ConfirmDialog({
   onCancel,
 }: ConfirmDialogProps) {
   useEffect(() => {
-    if (!open) return;
+    if(!open) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !loading) {
+      if(event.key === 'Escape' && !loading) {
         onCancel();
       }
     };
@@ -38,7 +38,7 @@ export default function ConfirmDialog({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open, loading, onCancel]);
 
-  if (!open) return null;
+  if(!open) return null;
 
   return (
     <div
@@ -48,7 +48,7 @@ export default function ConfirmDialog({
       aria-describedby="confirm-dialog-desc"
       className="fixed inset-0 z-50 flex items-center justify-center bg-cyan-950/45 p-4 backdrop-blur-xs"
       onClick={() => {
-        if (!loading) onCancel();
+        if(!loading) onCancel();
       }}
     >
       <div

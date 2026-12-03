@@ -11,14 +11,14 @@ export default function ServerError({ message, onRetry }: ServerErrorProps) {
   const navigate = useNavigate();
 
   const handleRetry = () => {
-    if (onRetry) {
+    if(onRetry) {
       onRetry();
       return;
     }
 
     const lastRoute = sessionStorage.getItem(LAST_ROUTE_KEY);
 
-    if (lastRoute && lastRoute !== window.location.pathname + window.location.search) {
+    if(lastRoute && lastRoute !== window.location.pathname + window.location.search) {
       // Navigate to the last route and trigger a fresh load if needed
       navigate(lastRoute, { replace: true });
       window.location.reload();

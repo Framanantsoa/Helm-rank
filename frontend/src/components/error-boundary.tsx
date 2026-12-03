@@ -28,7 +28,7 @@ export default class ErrorBoundary extends Component<
   };
 
   render() {
-    if (this.state.hasError) {
+    if(this.state.hasError) {
       return <ServerError onRetry={this.handleReset} />;
     }
 

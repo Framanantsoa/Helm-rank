@@ -26,7 +26,7 @@ export default function DetailModal({
   footer,
   onClose,
 }: DetailModalProps) {
-  if (!open) return null;
+  if(!open) return null;
 
   return (
     <div

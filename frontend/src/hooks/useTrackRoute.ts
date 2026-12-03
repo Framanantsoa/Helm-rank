@@ -9,7 +9,7 @@ export function useTrackLastRoute() {
 
   useEffect(() => {
     const currentPath = `${location.pathname}${location.search}`;
-    if (!ERROR_PATHS.has(location.pathname)) {
+    if(!ERROR_PATHS.has(location.pathname)) {
       sessionStorage.setItem(LAST_ROUTE_KEY, currentPath);
     }
   }, [location.pathname, location.search]);

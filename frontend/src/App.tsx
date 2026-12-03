@@ -8,6 +8,7 @@ import StageList from './pages/stages/stage-list';
 import PortList from './pages/ports/port-list';
 import StageForm from './pages/stages/stage-form';
 import { useEffect } from 'react';
+import CrewList from './pages/crews/crew-list';
 
 const LAST_ROUTE_KEY = 'helmrank:lastRoute';
 
@@ -16,7 +17,7 @@ function AppLayout() {
 
   useEffect(() => {
     const fullPath = `${location.pathname}${location.search}`;
-    if (location.pathname !== '/500') {
+    if(location.pathname !== '/500') {
       sessionStorage.setItem(LAST_ROUTE_KEY, fullPath);
     }
   }, [location.pathname, location.search]);
@@ -39,7 +40,8 @@ export default function App() {
         <Route path="stages" element={<StageList />} />
         <Route path="ports" element={<PortList />} />
         <Route path="stages/new" element={<StageForm />} />
-        <Route path="/stages/:id/edit" element={<StageForm />} />
+        <Route path="stages/:id/edit" element={<StageForm />} />
+        <Route path="crews" element={<CrewList />} />
 
         <Route path="500" element={<ServerError />} />
         <Route path="*" element={<NotFound />} />

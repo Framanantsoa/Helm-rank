@@ -3,7 +3,7 @@ import ActionButton from './action-button';
 interface RowActionsProps {
     itemName: string;
     onView: () => void;
-    onEdit: () => void;
+    onEdit?: () => void;
     onDelete?: () => void;
     variant?: 'icon' | 'labeled';
 }
