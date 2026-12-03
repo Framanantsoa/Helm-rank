@@ -39,9 +39,9 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 function renderIcon(icon: IconComponent | ReactNode, variant: ButtonVariant) {
-    if (!icon) return null;
+    if(!icon) return null;
 
-    if (typeof icon === 'function') {
+    if(typeof icon === 'function') {
         const Icon = icon;
         return (
             <Icon
@@ -87,7 +87,7 @@ export default function Button({
         
     </>);
 
-    if (to !== undefined) {
+    if(to !== undefined) {
         return (
         <Link to={to} className={classes}>
             {content}

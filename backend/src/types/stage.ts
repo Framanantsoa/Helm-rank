@@ -39,7 +39,7 @@ const isoDateTimeWithTzSchema = z
     )
     .transform((raw, ctx) => {
         const parsedDate = new Date(raw);
-        if (Number.isNaN(parsedDate.getTime())) {
+        if(Number.isNaN(parsedDate.getTime())) {
             ctx.addIssue({
                 code: z.ZodIssueCode.custom,
                 message: 'Invalid calendar date or time',

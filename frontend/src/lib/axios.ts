@@ -15,7 +15,7 @@ api.interceptors.response.use(
  (error: AxiosError) => {
     const status = error.response?.status;
 
-    if (status === 500 && window.location.pathname !== '/500') {
+    if(status === 500 && window.location.pathname !== '/500') {
     window.location.assign('/500');
     }
 

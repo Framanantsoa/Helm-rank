@@ -27,9 +27,9 @@ interface StageViewRow {
 }
 
 function toNumberDistance(raw: StageViewRow['distance_nm']): number {
-  if (typeof raw === 'number') return raw;
-  if (typeof raw === 'string') return Number(raw);
-  if (raw && typeof raw.toNumber === 'function') {
+  if(typeof raw === 'number') return raw;
+  if(typeof raw === 'string') return Number(raw);
+  if(raw && typeof raw.toNumber === 'function') {
     return Number(raw.toNumber());
   }
   return Number(raw ?? 0);
@@ -38,7 +38,7 @@ function toNumberDistance(raw: StageViewRow['distance_nm']): number {
 export class StageService 
 {
   private throwIfPortsMissing(missingPorts: MissingPort[]): void {
-    if (missingPorts.length === 0) {
+    if(missingPorts.length === 0) {
       return;
     }
 
@@ -74,11 +74,11 @@ export class StageService
     const now = new Date();
     const minLeadDate = addDays(now, 2);
 
-    if (isBefore(scheduledAt, now)) {
+    if(isBefore(scheduledAt, now)) {
       throw new AppError('Scheduled date and time cannot be in the past', 400);
     }
 
-    if (isBefore(scheduledAt, minLeadDate)) {
+    if(isBefore(scheduledAt, minLeadDate)) {
       throw new AppError(
         'Stages must be scheduled at least 2 days in advance', 400
       );
@@ -100,7 +100,7 @@ export class StageService
       },
     });
 
-    if (conflictingStages.length > 0) {
+    if(conflictingStages.length > 0) {
       throw new AppError(
         'Another stage is already scheduled within 12 hours of this date and time',
         409,
@@ -124,7 +124,7 @@ export class StageService
       AND deleted_at IS NULL LIMIT 1
     `;
 
-    if (!rows[0]) {
+    if(!rows[0]) {
       throw new AppError(`Stage with id ${id} not found`, 404);
     }
 
@@ -151,10 +151,10 @@ export class StageService
       }),
     ]);
 
-    if (startPortRows.length === 0) {
+    if(startPortRows.length === 0) {
       missingPorts.push({ role: 'starting', portId: input.startingPortId });
     }
-    if (endPortRows.length === 0) {
+    if(endPortRows.length === 0) {
       missingPorts.push({ role: 'finishing', portId: input.finishingPortId });
     }
 
@@ -211,10 +211,10 @@ export class StageService
         : Promise.resolve(null),
     ]);
 
-    if (startingPortId !== undefined && startPortRows?.length === 0) {
+    if(startingPortId !== undefined && startPortRows?.length === 0) {
       missingPorts.push({ role: 'starting', portId: startingPortId });
     }
-    if (finishingPortId !== undefined && endPortRows?.length === 0) {
+    if(finishingPortId !== undefined && endPortRows?.length === 0) {
       missingPorts.push({ role: 'finishing', portId: finishingPortId });
     }
 
@@ -224,14 +224,14 @@ export class StageService
       updatedAt: new Date(),
     };
 
-    if (input.name !== undefined) data.name = input.name;
-    if (input.scheduledAt !== undefined) {
+    if(input.name !== undefined) data.name = input.name;
+    if(input.scheduledAt !== undefined) {
       data.scheduledAt = input.scheduledAt.scheduledAt;
       data.timezoneOffset = input.scheduledAt.timezoneOffset;
     }
-    if (startingPortId !== undefined) data.startingPortId = startingPortId;
-    if (finishingPortId !== undefined) data.finishingPortId = finishingPortId;
-    if (input.stageType !== undefined) data.stageType = input.stageType;
+    if(startingPortId !== undefined) data.startingPortId = startingPortId;
+    if(finishingPortId !== undefined) data.finishingPortId = finishingPortId;
+    if(input.stageType !== undefined) data.stageType = input.stageType;
 
     await prisma.stage.updateMany({
       where: {

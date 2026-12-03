@@ -32,7 +32,7 @@ export default function Carousel({
   const total = slides.length;
 
   const goTo = (index: number) => {
-    if (total === 0) return;
+    if(total === 0) return;
     setActiveIndex(((index % total) + total) % total);
   };
 
@@ -40,7 +40,7 @@ export default function Carousel({
   const next = () => goTo(activeIndex + 1);
 
   useEffect(() => {
-    if (total <= 1 || isPaused || autoPlayIntervalMs <= 0) return;
+    if(total <= 1 || isPaused || autoPlayIntervalMs <= 0) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % total);
@@ -49,7 +49,7 @@ export default function Carousel({
     return () => window.clearInterval(timer);
   }, [total, isPaused, autoPlayIntervalMs]);
 
-  if (total === 0) return null;
+  if(total === 0) return null;
 
   const activeSlide = slides[activeIndex];
 
@@ -62,8 +62,8 @@ export default function Carousel({
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
       onKeyDown={(e) => {
-        if (e.key === 'ArrowLeft') prev();
-        if (e.key === 'ArrowRight') next();
+        if(e.key === 'ArrowLeft') prev();
+        if(e.key === 'ArrowRight') next();
       }}
       tabIndex={0}
       className={`group relative h-full w-full overflow-hidden bg-cyan-950 text-stone-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${className}`}

@@ -53,10 +53,10 @@ export default function StageList() {
   };
 
   const handleConfirmDelete = async () => {
-    if (!selectedStage) return;
+    if(!selectedStage) return;
 
     const result = await deleteStage(selectedStage.id);
-    if (result.ok) {
+    if(result.ok) {
       setConfirmOpen(false);
       setSelectedStage(null);
       setDeleteError(null);
@@ -69,6 +69,10 @@ export default function StageList() {
   const handleView = (stage: RaceStage) => {
     setSelectedStage(stage);
   };
+
+  const handleViewPorts = () => {
+    navigate('/ports')
+  }
 
   // Edit and Create handlers are placeholders until the modal/form is wired
   const handleEdit = (stage: RaceStage) => {
@@ -162,6 +166,11 @@ export default function StageList() {
         countLabel={loading ? 'Loading Stages...' : `${stages.length} Active Stages`}
         actions={
           <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" icon={FiMapPin}
+              label="Ports"
+              onClick={handleViewPorts}
+            />
+
             <Button variant="primary" icon={FiPlus}
               label="New Stage"
               onClick={handleCreate}
@@ -274,7 +283,7 @@ export default function StageList() {
         }
         title={selectedStage?.name ?? ''}
         onClose={() => {
-          if (!deleting) {
+          if(!deleting) {
             setConfirmOpen(false);
             setDeleteError(null);
             setSelectedStage(null);

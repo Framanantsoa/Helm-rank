@@ -7,6 +7,7 @@ import { errorMiddleware } from './middlewares/error.middleware.js';
 import { AppError } from './utils/api-response.js';
 import { stageRouter } from './routes/stage.routes.js';
 import { portRouter } from './routes/port.routes.js';
+import { crewRouter } from './routes/crew.routes.js';
 
 const allowedOrigins = (process.env['CORS_ORIGIN']
  ?? 'http://localhost:5173')
@@ -17,7 +18,7 @@ const allowedOrigins = (process.env['CORS_ORIGIN']
   // CORS configurations
 const corsOptions: CorsOptions = {
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if(!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
       return;
     }
@@ -40,7 +41,8 @@ app.use(express.json());
 // Route preffixes
 app.use('/api/health', healthRouter);
 app.use('/api/stages', stageRouter);
-app.use('/api/ports', portRouter)
+app.use('/api/ports', portRouter);
+app.use('/api/crews', crewRouter);
 
 app.use(errorMiddleware);
 

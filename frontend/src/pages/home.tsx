@@ -1,4 +1,3 @@
-import { Link } from 'react-router';
 import Carousel, { type HeroSlide } from '@/components/ui/carousel';
 
 const HERO_SLIDES: HeroSlide[] = [
@@ -13,8 +12,6 @@ const HERO_SLIDES: HeroSlide[] = [
       'Follow live stage heats, semifinals, and finals as crews push at peak tempo from start signal to finish line.',
     primaryCtaLabel: 'Explore Stages',
     primaryCtaHref: '/stages',
-    secondaryCtaLabel: 'Live Schedule',
-    secondaryCtaHref: '/stages',
   },
   {
     id: 'slide-offshore-helm',
@@ -27,8 +24,8 @@ const HERO_SLIDES: HeroSlide[] = [
       'Track departure and arrival ports, timezone-synced stage start windows, and leg-by-leg route progression.',
     primaryCtaLabel: 'Browse Ports',
     primaryCtaHref: '/ports',
-    secondaryCtaLabel: 'View Stages',
-    secondaryCtaHref: '/stages',
+    secondaryCtaLabel: 'View Crews',
+    secondaryCtaHref: '/crews',
   },
   {
     id: 'slide-championship-podium',
@@ -41,8 +38,8 @@ const HERO_SLIDES: HeroSlide[] = [
       'Monitor cumulative fleet rankings, stage placements, and podium contenders across the full regatta circuit.',
     primaryCtaLabel: 'View Standings',
     primaryCtaHref: '/standings',
-    secondaryCtaLabel: 'All Stages',
-    secondaryCtaHref: '/stages',
+    secondaryCtaLabel: 'Dashboard',
+    secondaryCtaHref: '/dashboard',
   },
 ];
 
