@@ -1,6 +1,7 @@
 import { prisma } from '../../prisma/db';
 import { AppError } from '../utils/api-response.js';
 import { CreateStageInput, StageResult, UpdateStageInput } from '../types/stage';
+import { addDays, addHours, isBefore, subHours } from 'date-fns';
 
 interface MissingPort {
   role: 'starting' | 'finishing';
@@ -16,8 +17,12 @@ interface StageViewRow {
   created_at: Date;
   updated_at: Date;
   deleted_at: Date | null;
+
+  starting_port_id: number;
   starting_port: string;
+  finishing_port_id: number;
   finishing_port: string;
+
   distance_nm: number | string | { toNumber?: () => number };
 }
 
@@ -55,15 +60,59 @@ export class StageService
       type: row.stage_type.toUpperCase(),
       distance: toNumberDistance(row.distance_nm),
 
+      startingId: row.starting_port_id,
+      finishingId: row.finishing_port_id,
+
       createdAt: row.created_at,
       updatedAt: row.updated_at
     };
   }
 
+  private async validateScheduleWindow(
+    scheduledAt: Date, excludeStageId?: number,
+  ): Promise<void> {
+    const now = new Date();
+    const minLeadDate = addDays(now, 2);
+
+    if (isBefore(scheduledAt, now)) {
+      throw new AppError('Scheduled date and time cannot be in the past', 400);
+    }
+
+    if (isBefore(scheduledAt, minLeadDate)) {
+      throw new AppError(
+        'Stages must be scheduled at least 2 days in advance', 400
+      );
+    }
+
+    const windowStart = subHours(scheduledAt, 12);
+    const windowEnd = addHours(scheduledAt, 12);
+
+    const conflictingStages = await prisma.stage.findMany({
+      where: {
+        deletedAt: null,
+        ...(excludeStageId !== undefined ? { id: { not: excludeStageId } } : {}),
+        scheduledAt: {
+          gte: windowStart, lte: windowEnd,
+        },
+      },
+      select: {
+        id: true, scheduledAt: true,
+      },
+    });
+
+    if (conflictingStages.length > 0) {
+      throw new AppError(
+        'Another stage is already scheduled within 12 hours of this date and time',
+        409,
+      );
+    }
+  }
+
+
   public async listStages(): Promise<StageResult[]> {
     const rows = await prisma.$queryRaw<StageViewRow[]>`
       SELECT * FROM v_stages WHERE deleted_at IS NULL
-      ORDER BY scheduled_at ASC
+      ORDER BY scheduled_at DESC
     `;
 
     return rows.map((row: StageViewRow) => this.toStageResult(row));
@@ -83,6 +132,8 @@ export class StageService
   }
 
   public async createStage(input: CreateStageInput): Promise<StageResult> {
+    await this.validateScheduleWindow(input.scheduledAt.scheduledAt);
+
     const missingPorts: MissingPort[] = [];
 
     const [existingRows, startPortRows, endPortRows] = await Promise.all([
@@ -99,10 +150,6 @@ export class StageService
         where: { id: input.finishingPortId },
       }),
     ]);
-
-    if (existingRows.length > 0) {
-      throw new AppError('A stage is already scheduled at this date and time', 409);
-    }
 
     if (startPortRows.length === 0) {
       missingPorts.push({ role: 'starting', portId: input.startingPortId });
@@ -142,7 +189,14 @@ export class StageService
   }
 
   public async updateStage(id: number, input: UpdateStageInput): Promise<StageResult> {
-    await this.getStageById(id);
+    const existingStage = await this.getStageById(id);
+
+    const targetScheduledAt =
+      input.scheduledAt !== undefined
+        ? input.scheduledAt.scheduledAt
+        : new Date(existingStage.scheduledAt);
+
+    await this.validateScheduleWindow(targetScheduledAt, id);
 
     const missingPorts: MissingPort[] = [];
     const startingPortId = input.startingPortId;
@@ -181,10 +235,8 @@ export class StageService
 
     await prisma.stage.updateMany({
       where: {
-        id,
-        deletedAt: null,
-      },
-      data,
+        id, deletedAt: null,
+      }, data,
     });
 
     return this.getStageById(id);

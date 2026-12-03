@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FiClock, FiMapPin, FiPlus, FiRefreshCw } from 'react-icons/fi';
+import { FiClock, FiMapPin, FiPlus, FiRefreshCw, FiTrash2 } from 'react-icons/fi';
 import DataTable, { type DataColumn } from '@/components/table/data-table';
 import DetailModal from '@/components/table/detail-modal';
 import ListPageHeader from '@/components/table/list-page-header';
@@ -10,6 +10,8 @@ import Button from '@/components/ui/button';
 import StatusBadge, { type BadgeTone } from '@/components/ui/status-badge';
 import { useStages, type RaceStage, type StageStatus } from '@/hooks/useStages';
 import { formatENDateTime } from '@/lib/date-format';
+import { useNavigate } from 'react-router';
+import ConfirmDialog from '@/components/ui/confirm-dialog';
 
 const STATUS_TONE: Record<StageStatus, BadgeTone> = {
   Scheduled: 'sky',
@@ -38,16 +40,44 @@ function formatSchedule(isoDate: string, offset: string) {
 }
 
 export default function StageList() {
-  const { stages, loading, error, refetch } = useStages();
+  const navigate = useNavigate();
+
+  const { stages, deleting, loading, error, deleteStage, refetch } = useStages();
   const [selectedStage, setSelectedStage] = useState<RaceStage | null>(null);
+  const [confirmOpen, setConfirmOpen] = useState<boolean>(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  const handleRequestDelete = () => {
+    setDeleteError(null);
+    setConfirmOpen(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!selectedStage) return;
+
+    const result = await deleteStage(selectedStage.id);
+    if (result.ok) {
+      setConfirmOpen(false);
+      setSelectedStage(null);
+      setDeleteError(null);
+      return;
+    }
+
+    setDeleteError(result.error ?? 'Unable to delete stage.');
+  };
 
   const handleView = (stage: RaceStage) => {
     setSelectedStage(stage);
   };
 
   // Edit and Create handlers are placeholders until the modal/form is wired
-  const handleEdit = (_stage: RaceStage) => {};
-  const handleCreate = () => {};
+  const handleEdit = (stage: RaceStage) => {
+    navigate(`/stages/${stage.id}/edit`);
+  };
+
+  const handleCreate = () => {
+    navigate('/stages/new');
+  };
 
   const columns: DataColumn<RaceStage>[] = [
     {
@@ -78,7 +108,7 @@ export default function StageList() {
       key: 'schedule',
       header: 'Scheduled Start',
       render: (stage) => {
-        const { formattedDate, formattedTime, offset } = formatSchedule(
+        const { formattedDate, formattedTime, } = formatSchedule(
           stage.scheduledAt,
           stage.timezoneOffset,
         );
@@ -86,7 +116,7 @@ export default function StageList() {
           <div className="flex flex-col text-xs text-slate-700 tabular-nums sm:text-sm">
             <span className="font-medium text-cyan-950">{formattedDate}</span>
             <span className="text-xs text-slate-600">
-              {formattedTime} ({offset})
+              {formattedTime}
             </span>
           </div>
         );
@@ -243,7 +273,13 @@ export default function StageList() {
             : undefined
         }
         title={selectedStage?.name ?? ''}
-        onClose={() => setSelectedStage(null)}
+        onClose={() => {
+          if (!deleting) {
+            setConfirmOpen(false);
+            setDeleteError(null);
+            setSelectedStage(null);
+          }
+        }}
         fields={
           selectedStage
             ? [
@@ -287,6 +323,35 @@ export default function StageList() {
               ]
             : []
         }
+        footer={
+          selectedStage && (
+            <Button
+              variant="danger"
+              size="sm"
+              icon={FiTrash2}
+              label="Delete Stage"
+              onClick={handleRequestDelete}
+            />
+          )
+        }
+      />
+
+      <ConfirmDialog
+        open={confirmOpen && Boolean(selectedStage)}
+        title="Delete Race Stage?"
+        description={
+          selectedStage
+            ? `Are you sure you want to delete "${selectedStage.name}" (${selectedStage.code})? This action cannot be undone.`
+            : ''
+        }
+        confirmLabel="Delete Stage"
+        loading={deleting}
+        error={deleteError}
+        onCancel={() => {
+          setConfirmOpen(false);
+          setDeleteError(null);
+        }}
+        onConfirm={() => void handleConfirmDelete()}
       />
     </ListPageShell>
   );

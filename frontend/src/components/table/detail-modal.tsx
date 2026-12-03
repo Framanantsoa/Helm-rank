@@ -13,6 +13,7 @@ interface DetailModalProps {
   eyebrow?: string;
   title: string;
   fields: DetailField[];
+  footer?: ReactNode;
   onClose: () => void;
 }
 
@@ -22,6 +23,7 @@ export default function DetailModal({
   eyebrow,
   title,
   fields,
+  footer,
   onClose,
 }: DetailModalProps) {
   if (!open) return null;
@@ -82,6 +84,12 @@ export default function DetailModal({
             Close
           </button>
         </div>
+
+        {footer && (
+          <div className="mt-6 flex flex-wrap items-center justify-end gap-2.5 border-t border-cyan-900/10 pt-4">
+            {footer}
+          </div>
+        )}
       </div>
     </div>
   );

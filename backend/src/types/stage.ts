@@ -5,10 +5,14 @@ export interface StageResult {
   name: string;
   scheduledAt: Date | string;
   timezoneOffset: string;
-  starting: string;
   type: string;
-  finishing: string;
   distance: number;
+
+  startingId: number;
+  starting: string;
+
+  finishingId: number;
+  finishing: string;
 
   createdAt: Date;
   updatedAt: Date;
@@ -18,7 +22,7 @@ export const stageIdParamSchema = z.object({
     id: z.coerce
      .number({ message: 'Stage ID must be a valid number' })
      .int({ message: 'Stage ID must be an integer' })
-     .positive({ message: 'Stage ID must be greater than 0' }),
+     .positive({ message: 'Stage ID is required' }),
 });
 
 export const stageTypeSchema = z.enum(['Heat', 'Semifinal', 'Final'], {
@@ -30,7 +34,7 @@ const isoDateTimeWithTzSchema = z
     .trim()
     .regex(/^(\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d:[0-5]\d(\.\d+)?)(Z|[+-]([01]\d|2[0-3]):[0-5]\d)$/,
      {
-        message: 'Must be a valid ISO 8601 datetime with timezone (e.g. 2026-12-15T09:00:00+03:00 or 2026-12-15T09:00:00Z)',
+        message: 'Must be a valid datetime with timezone',
      },
     )
     .transform((raw, ctx) => {
@@ -63,11 +67,11 @@ const baseCreateStageSchema = z.object({
   startingPortId: z.coerce
     .number({ message: 'Starting port ID must be a valid number' })
     .int({ message: 'Starting port ID must be an integer' })
-    .positive({ message: 'Starting port ID must be greater than 0' }),
+    .positive({ message: 'Starting port ID is required' }),
   finishingPortId: z.coerce
     .number({ message: 'Finishing port ID must be a valid number' })
     .int({ message: 'Finishing port ID must be an integer' })
-    .positive({ message: 'Finishing port ID must be greater than 0' }),
+    .positive({ message: 'Finishing port ID is required' }),
   stageType: stageTypeSchema.default('Heat'),
 });
 

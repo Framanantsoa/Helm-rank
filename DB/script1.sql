@@ -164,7 +164,9 @@ SELECT
   s.created_at,
   s.updated_at,
   s.deleted_at,
+  sp.port_id AS starting_port_id,
   sp.port_name AS starting_port,
+  fp.port_id AS finishing_port_id,
   fp.port_name AS finishing_port,
   COALESCE(pd.distance_nm, 0) AS distance_nm
 FROM stages s
