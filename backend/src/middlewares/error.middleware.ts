@@ -25,6 +25,8 @@ export function errorMiddleware(
         return res.status(400).json(body);
     }
 
+    console.error('[Unhandled Error]', err);
+    
     const body: ApiResponseBody = {
         status: 'error',
         message: 'Internal server error',

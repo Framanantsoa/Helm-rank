@@ -1,24 +1,17 @@
 import { z } from 'zod';
 
 export interface StageResult {
-    id: number;
-    name: string;
-    scheduledAt: Date | string;
-    timezoneOffset: string;
-    starting: string;
-    finishing: string;
-}
+  id: number;
+  name: string;
+  scheduledAt: Date | string;
+  timezoneOffset: string;
+  starting: string;
+  type: string;
+  finishing: string;
+  distance: number;
 
-export interface StageDetailResult {
-    id: number;
-    name: string;
-    scheduledAt: Date | string;
-    timezoneOffset: string;
-    starting: string;
-    finishing: string;
-    type: string;
-    createdAt: Date;
-    updatedAt: Date;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export const stageIdParamSchema = z.object({

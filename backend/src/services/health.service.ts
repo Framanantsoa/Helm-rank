@@ -1,4 +1,4 @@
-import { db } from "../prisma/db";
+import { prisma } from "../../prisma/db";
 
 export interface HealthResult {
   uptime: number;
@@ -19,10 +19,10 @@ export async function getHealthStatus(): Promise<HealthResult> {
   };
 
   try {
-    const genders = await db.orm.Gender.all();
+    const gendersCount = await prisma.gender.count();
     base.database = {
       reachable: true,
-      gendersCount: genders.length,
+      gendersCount: gendersCount,
     };
     return base;
   } 

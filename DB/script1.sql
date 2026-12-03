@@ -10,6 +10,20 @@ CREATE TABLE ports (
     primary key(port_id)
 );
 
+CREATE TABLE port_distances (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    port_a_id INT NOT NULL,
+    port_b_id INT NOT NULL,
+    distance_nm DECIMAL(7, 2) NOT NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+
+    CONSTRAINT uq_port_distances_pair UNIQUE (port_a_id, port_b_id),
+    CONSTRAINT chk_port_distances_order CHECK (port_a_id < port_b_id),
+    FOREIGN KEY (port_a_id) REFERENCES ports(port_id),
+    FOREIGN KEY (port_b_id) REFERENCES ports(port_id)
+);
+
 CREATE TABLE clubs (
     club_id INT AUTO_INCREMENT,
     club_name VARCHAR(80) NOT NULL,
@@ -140,6 +154,27 @@ CREATE INDEX idx_stages_deleted_at ON stages (deleted_at);
 
 
 -- VIEWS
+CREATE OR REPLACE VIEW v_stages AS
+SELECT
+  s.stage_id,
+  s.stage_name,
+  s.scheduled_at,
+  s.timezone_offset,
+  s.stage_type,
+  s.created_at,
+  s.updated_at,
+  s.deleted_at,
+  sp.port_name AS starting_port,
+  fp.port_name AS finishing_port,
+  COALESCE(pd.distance_nm, 0) AS distance_nm
+FROM stages s
+JOIN ports sp ON sp.port_id = s.starting_port
+JOIN ports fp ON fp.port_id = s.finishing_port
+LEFT JOIN port_distances pd
+  ON pd.port_a_id = LEAST(s.starting_port, s.finishing_port)
+  AND pd.port_b_id = GREATEST(s.starting_port, s.finishing_port);
+
+
 CREATE OR REPLACE VIEW v_rankings AS
 SELECT
   r.ranking_id,
