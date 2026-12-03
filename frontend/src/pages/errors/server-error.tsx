@@ -1,4 +1,6 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+
+const LAST_ROUTE_KEY = 'helmrank:lastRoute';
 
 interface ServerErrorProps {
   message?: string;
@@ -6,12 +8,24 @@ interface ServerErrorProps {
 }
 
 export default function ServerError({ message, onRetry }: ServerErrorProps) {
+  const navigate = useNavigate();
+
   const handleRetry = () => {
     if (onRetry) {
       onRetry();
-    } else {
-      window.location.reload();
+      return;
     }
+
+    const lastRoute = sessionStorage.getItem(LAST_ROUTE_KEY);
+
+    if (lastRoute && lastRoute !== window.location.pathname + window.location.search) {
+      // Navigate to the last route and trigger a fresh load if needed
+      navigate(lastRoute, { replace: true });
+      window.location.reload();
+      return;
+    }
+
+    window.location.reload();
   };
 
   return (
